@@ -1,0 +1,102 @@
+name: CI Quality & Asset Checks
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: JS Syntax Check (all ES modules)
+        run: |
+          node --check app.js
+          node --check hardware_data.js
+          for f in src/*.js; do node --check "$f"; done
+
+      - name: Switch Simulation & Spec Parity Unit Tests
+        run: |
+          node --test tests/test_switch_sim.mjs
+
+      - name: Secrets & Colab URL Hygiene Check
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          patterns = [
+              re.compile(r"trycloudflare\.com", re.I),
+              re.compile(r"ngrok-free\.app", re.I),
+              re.compile(r"ghp_[A-Za-z0-9]{20,}"),
+              re.compile(r"AIza[0-9A-Za-z_-]{35}"),
+          ]
+          bad = []
+          for p in pathlib.Path(".").rglob("*"):
+              if not p.is_file() or ".git" in p.parts or p.as_posix().endswith(".github/workflows/ci.yml"):
+                  continue
+              if p.suffix.lower() in {".glb", ".webp", ".png", ".jpg", ".mp4", ".ktx2"}:
+                  continue
+              text = p.read_text(encoding="utf-8", errors="ignore")
+              for rx in patterns:
+                  if rx.search(text):
+                      bad.append((str(p), rx.pattern))
+          assert not bad, f"Forbidden secret/URL patterns found: {bad}"
+          print("PASS: Zero hardcoded secrets or ephemeral Colab URLs")
+          PY
+
+      - name: Validate GLB Structure (UASTC KTX2, Meshopt, 0 Transmission, 25 Canonical Nodes, <= 5 MB)
+        run: |
+          python3 - <<'PY'
+          import json, struct, pathlib
+          glb = pathlib.Path("assets/mikrotik_crs518_16xs_2xq.glb")
+          assert glb.exists(), f"Missing GLB asset: {glb}"
+          spec = json.loads(pathlib.Path("docs/spec.json").read_text(encoding="utf-8"))
+          max_mb = float(spec.get("qa_limits", {}).get("max_glb_mb", 5.0))
+          size_mb = glb.stat().st_size / (1024 * 1024)
+          assert size_mb <= max_mb, f"GLB {size_mb:.2f} MB > {max_mb} MB"
+
+          data = glb.read_bytes()
+          magic, ver, _ = struct.unpack_from("<4sII", data, 0)
+          assert magic == b"glTF" and ver == 2, "Invalid glTF 2.0 binary header"
+          clen, ctype = struct.unpack_from("<I4s", data, 12)
+          assert ctype == b"JSON", "First GLB chunk is not JSON"
+          gltf = json.loads(data[20:20+clen].decode("utf-8"))
+
+          exts = set(gltf.get("extensionsUsed", []))
+          for forbidden in spec["qa_limits"].get("forbidden_extensions", []):
+              assert forbidden not in exts, f"Forbidden extension found: {forbidden}"
+          for required in spec["qa_limits"].get("required_extensions", []):
+              assert required in exts, f"Required extension missing: {required}"
+
+          nodes = {n.get("name") for n in gltf.get("nodes", [])}
+          expected_nodes = set()
+          for node in spec["glb_nodes"]:
+              expected_nodes.add(node["id"])
+              for child in node.get("children", []):
+                  expected_nodes.add(child["id"])
+          missing_nodes = sorted(expected_nodes - nodes)
+          assert not missing_nodes, f"Missing canonical GLB nodes: {missing_nodes}"
+
+          mats = {m.get("name") for m in gltf.get("materials", [])}
+          expected_leds = {m["name"] for m in spec["animated_led_materials"]}
+          missing_leds = sorted(expected_leds - mats)
+          assert not missing_leds, f"Missing LED materials: {missing_leds}"
+
+          print(
+              f"PASS: GLB {size_mb:.2f} MB <= {max_mb} MB, "
+              f"{len(expected_nodes)}/{len(expected_nodes)} canonical nodes, "
+              f"{len(expected_leds)}/6 LED materials, KTX2+Meshopt OK"
+          )
+          PY

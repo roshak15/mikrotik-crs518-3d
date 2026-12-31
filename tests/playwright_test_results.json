@@ -1,0 +1,282 @@
+{
+  "schema": "crs518_playwright_e2e_v1",
+  "status": "PASS",
+  "duration_sec": 268.69,
+  "colab_gpu": "NVIDIA A100-SXM4-80GB, 81920 MiB, 81153 MiB",
+  "env": {
+    "playwright_ready": true,
+    "chromium_version": "161.0.8219.4",
+    "webgl_backend": "angle_swiftshader",
+    "webgl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "installed_now": []
+  },
+  "devices": {
+    "desktop_1440x900": {
+      "pass": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "load_ms": 30105.7,
+      "console_errors": 0,
+      "page_errors": 0,
+      "http_errors": 0,
+      "overflow": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "pass": true
+      },
+      "canvas_render": {
+        "mean_rgb": 94.77,
+        "std_rgb": 89.35,
+        "non_blank": true
+      },
+      "view_offset": {
+        "open": true,
+        "closed": false,
+        "reopened": true,
+        "pass": true
+      },
+      "max_anisotropy": 16,
+      "all_canvas_textures_flipY_false": true,
+      "canvas_textures": [
+        {
+          "name": "CRS518_Status_Telemetry_Plate_Tex",
+          "flipY": false
+        }
+      ],
+      "audio_muted_default": true,
+      "node_count": 143,
+      "dock_buttons": {
+        "total": 13,
+        "clipped_count": 0,
+        "pass": true
+      },
+      "explode_diff": {
+        "mean_abs_diff": 32.13,
+        "pct_changed_pixels": 28.79,
+        "pass": true
+      },
+      "screenshots": [
+        {
+          "file": "desktop_1440_exploded.png",
+          "size": [
+            1440,
+            900
+          ],
+          "kb": 762.1
+        },
+        {
+          "file": "desktop_1440_assembled.png",
+          "size": [
+            1440,
+            900
+          ],
+          "kb": 663.4
+        },
+        {
+          "file": "desktop_1440_schematic.png",
+          "size": [
+            1440,
+            900
+          ],
+          "kb": 306.3
+        },
+        {
+          "file": "desktop_1440_gallery.png",
+          "size": [
+            1440,
+            900
+          ],
+          "kb": 419.4
+        }
+      ],
+      "failures": [],
+      "part_select": {
+        "selectedPartId": "ASIC_Marvell_98DX8525",
+        "detailTitle": "Switch ASIC Marvell 98DX8525",
+        "pass": true
+      },
+      "schematic_svg": {
+        "exists": true,
+        "width": 976,
+        "height": 414,
+        "pass": true
+      },
+      "hotswap_psu2": {
+        "psu2Present": false,
+        "psu1Present": true,
+        "redundancyState": "FAILOVER_SINGLE_PSU",
+        "fault": true,
+        "teleStatusText": "ALARM",
+        "pass": true
+      },
+      "gallery_modal": {
+        "headerHeight": 32,
+        "titleHeight": 17,
+        "closeInsideViewport": true,
+        "imgSrc": "http://127.0.0.1:46607/assets/render_assembled_front.webp",
+        "imgNaturalWidth": 1920,
+        "imgNaturalHeight": 1080,
+        "imgEndsWithWebp": true,
+        "pass": true,
+        "screenshot": {
+          "file": "desktop_1440_gallery.png",
+          "size": [
+            1440,
+            900
+          ],
+          "kb": 419.4
+        }
+      }
+    },
+    "desktop_1280x800": {
+      "pass": true,
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "load_ms": 11845.9,
+      "console_errors": 0,
+      "page_errors": 0,
+      "http_errors": 0,
+      "overflow": {
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "pass": true
+      },
+      "view_offset_active": true,
+      "sidebar_clearance": {
+        "sidebarLeft": 934,
+        "modelCenterX": 494,
+        "clearOfSidebar": true
+      },
+      "dock_buttons": {
+        "total": 13,
+        "clipped_count": 0,
+        "pass": true
+      },
+      "canvas_render": {
+        "mean_rgb": 94.85,
+        "std_rgb": 89.11,
+        "non_blank": true
+      },
+      "screenshot": {
+        "file": "desktop_1280x800.png",
+        "size": [
+          1280,
+          800
+        ],
+        "kb": 541.1
+      },
+      "failures": []
+    },
+    "iphone13_390x844": {
+      "pass": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "load_ms": 13242.5,
+      "console_errors": 0,
+      "page_errors": 0,
+      "http_errors": 0,
+      "overflow": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "pass": true
+      },
+      "view_offset_active": false,
+      "bottom_sheet": {
+        "init_collapsed": true,
+        "open": {
+          "collapsed": false,
+          "left": 10,
+          "right": 380,
+          "width": 370,
+          "height": 473,
+          "fitsWidth": true,
+          "scrollWidth": 390,
+          "innerWidth": 390
+        },
+        "closed_again": true,
+        "pass": true
+      },
+      "gallery_modal": {
+        "headerHeight": 32,
+        "titleHeight": 17,
+        "closeInsideViewport": true,
+        "imgSrc": "http://127.0.0.1:34701/assets/render_assembled_front.webp",
+        "imgNaturalWidth": 1920,
+        "imgNaturalHeight": 1080,
+        "imgEndsWithWebp": true,
+        "pass": true
+      },
+      "canvas_render": {
+        "mean_rgb": 56.13,
+        "std_rgb": 66.67,
+        "non_blank": true
+      },
+      "screenshot": {
+        "file": "iphone13_390x844.png",
+        "size": [
+          390,
+          844
+        ],
+        "kb": 140.2
+      },
+      "failures": []
+    },
+    "pixel7_412x915": {
+      "pass": true,
+      "viewport": [
+        412,
+        915
+      ],
+      "dpr": 2,
+      "load_ms": 7655.1,
+      "console_errors": 0,
+      "page_errors": 0,
+      "http_errors": 0,
+      "overflow": {
+        "scrollWidth": 412,
+        "innerWidth": 412,
+        "pass": true
+      },
+      "view_offset_active": false,
+      "explode_diff": {
+        "mean_abs_diff": 23.73,
+        "pct_changed_pixels": 20.29,
+        "pass": true
+      },
+      "assembled_return_pct": 0,
+      "canvas_render": {
+        "mean_rgb": 56.92,
+        "std_rgb": 67.63,
+        "non_blank": true
+      },
+      "screenshot": {
+        "file": "pixel7_412x915.png",
+        "size": [
+          412,
+          915
+        ],
+        "kb": 196.9
+      },
+      "failures": []
+    }
+  },
+  "screenshots": [
+    "/home/antigravity/mikrotik-crs518-3d/docs/qa_screenshots/desktop_1440_exploded.png",
+    "/home/antigravity/mikrotik-crs518-3d/docs/qa_screenshots/desktop_1440_assembled.png",
+    "/home/antigravity/mikrotik-crs518-3d/docs/qa_screenshots/desktop_1440_schematic.png",
+    "/home/antigravity/mikrotik-crs518-3d/docs/qa_screenshots/desktop_1440_gallery.png",
+    "/home/antigravity/mikrotik-crs518-3d/docs/qa_screenshots/desktop_1280x800.png",
+    "/home/antigravity/mikrotik-crs518-3d/docs/qa_screenshots/iphone13_390x844.png",
+    "/home/antigravity/mikrotik-crs518-3d/docs/qa_screenshots/pixel7_412x915.png"
+  ],
+  "failures": []
+}

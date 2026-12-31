@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MikroTik CRS518-16XS-2XQ-RM — Interaktivní 3D model</title>
+  <meta
+    name="description"
+    content="Interaktivní rozebíratelný 3D model 1U podnikového switche MikroTik CRS518-16XS-2XQ-RM (16× 25G SFP28, 2× 100G QSFP28, Marvell 98DX8525 1,2 Tbps, Hot-Swap PSU & Fan Lab)."
+  />
+  <meta name="theme-color" content="#0a0d14" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas
+      id="scene-canvas"
+      aria-label="Interaktivní 3D model switche MikroTik CRS518-16XS-2XQ-RM"
+    ></canvas>
+
+    <!-- 3D Projected Hotspots Layer -->
+    <div id="hotspots-layer" aria-label="Popisky dílů ve 3D"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+      <div class="loader-card">
+        <div class="spinner"></div>
+        <div class="loader-title">Načítám 3D model…</div>
+        <div class="loader-sub">MikroTik CRS518-16XS-2XQ-RM (KTX2 + Meshopt)</div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div id="progress-text" class="progress-text">0 %</div>
+      </div>
+    </div>
+
+    <!-- Top Header -->
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="brand-hex" aria-hidden="true"></div>
+        <div class="brand-text">
+          <h1>MikroTik CRS518-16XS-2XQ-RM</h1>
+          <span class="subtitle">16× 25G SFP28 • 2× 100G QSFP28 • 1,2 Tbps L3HW • Hot-Swap 1U</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button
+          id="btn-lab"
+          class="btn-chip btn-accent-chip"
+          type="button"
+          title="Otevřít blokové schéma, Hot-Swap Lab a RouterOS v7 CLI"
+        >
+          Schéma &amp; L3HW
+        </button>
+        <button
+          id="btn-gallery"
+          class="btn-chip"
+          type="button"
+          title="Zobrazit Cycles rendery (WebP) a 360° video"
+        >
+          Renders &amp; 360°
+        </button>
+        <a
+          class="btn-chip desktop-only"
+          href="https://manual.mikrotik.com/hardware/crs518-16xs-2xq-rm/"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Oficiální dokumentace MikroTik CRS518-16XS-2XQ-RM"
+        >
+          Manuál ↗
+        </a>
+        <button
+          id="btn-sidebar-toggle"
+          class="btn-icon"
+          type="button"
+          aria-label="Zobrazit nebo skrýt panel dílů"
+          title="Panel dílů a inspektora"
+        >
+          <span id="sidebar-toggle-icon">☰</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Right Inspector & Parts Sidebar (Desktop) / Bottom Sheet (Mobile <= 900px) -->
+    <aside id="sidebar" class="sidebar glass" aria-label="Inspektor dílů a telemetrie">
+      <div class="sidebar-mobile-header">
+        <span class="sidebar-mobile-title">Inspektor &amp; díly (13)</span>
+        <button
+          id="btn-sidebar-close"
+          class="btn-icon"
+          type="button"
+          aria-label="Zavřít panel dílů"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Compact Live Switch Telemetry Strip -->
+      <section class="telemetry-strip" aria-label="Živá telemetrie switche">
+        <div class="tele-pill">
+          <span class="tele-k">Příkon</span>
+          <span id="tele-power" class="tele-v">63 W</span>
+        </div>
+        <div class="tele-pill">
+          <span class="tele-k">ASIC</span>
+          <span id="tele-asic" class="tele-v">49 °C</span>
+        </div>
+        <div class="tele-pill">
+          <span class="tele-k">L3HW</span>
+          <span id="tele-l3hw" class="tele-v">248 Gbps</span>
+        </div>
+        <div class="tele-pill">
+          <span class="tele-k">Stav</span>
+          <span id="tele-status" class="tele-v ok">1+1 OK</span>
+        </div>
+      </section>
+
+      <!-- Selected Part Inspector -->
+      <section class="detail-card" id="detail-card">
+        <div class="detail-badge-row">
+          <span id="detail-index" class="detail-badge">1U</span>
+          <span id="detail-category" class="detail-category">Vyber díl ve 3D nebo seznamu</span>
+        </div>
+        <h2 id="detail-title">MikroTik CRS518-16XS-2XQ-RM</h2>
+        <p id="detail-desc" class="detail-desc">
+          Otáčej switch myší nebo prstem, posuvníkem dole plynule rozlož 13 komponent do Exploded View, nebo otestuj vytažení zdrojů PSU a ventilátorů za běhu v panelu Schéma &amp; L3HW.
+        </p>
+        <ul id="detail-specs" class="detail-specs"></ul>
+        <div id="detail-hotswap" class="detail-hotswap hidden"></div>
+        <div id="detail-actions" class="detail-actions hidden">
+          <button id="btn-focus-part" class="btn-small" type="button">Zaměřit kamerou</button>
+          <button id="btn-toggle-part" class="btn-small btn-secondary" type="button">Skrýt díl</button>
+        </div>
+      </section>
+
+      <!-- 13 Canonical Parts List -->
+      <section class="parts-section">
+        <div class="section-header">
+          <h3>Díly modelu (13)</h3>
+          <button id="btn-show-all" class="btn-link" type="button">Zobrazit vše</button>
+        </div>
+        <div id="parts-list" class="parts-list" role="list"></div>
+      </section>
+
+      <!-- Quick Specs Summary -->
+      <section class="quick-specs">
+        <div class="spec-grid">
+          <div class="spec-item">
+            <span class="spec-label">Switch ASIC</span>
+            <span class="spec-value">98DX8525 (1,2 Tbps)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">CPU / Paměť</span>
+            <span class="spec-value">QCA9531 • 128 MB RAM</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Optické porty</span>
+            <span class="spec-value">2× 100G + 16× 25G</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Hot-Swap 1U</span>
+            <span class="spec-value">2× 150 W • 4× Fan</span>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Bottom Controls Dock -->
+    <div class="dock glass">
+      <div class="dock-row explode-row">
+        <button id="btn-assembled" class="btn-preset" type="button">Složený</button>
+        <div class="slider-wrap">
+          <label for="explode-slider" class="sr-only">Míra rozložení modelu</label>
+          <input id="explode-slider" type="range" min="0" max="100" step="0.5" value="0" />
+          <span id="explode-value" class="explode-value">0 %</span>
+        </div>
+        <button id="btn-exploded" class="btn-preset" type="button">Rozložený</button>
+      </div>
+      <div class="dock-row controls-row">
+        <div class="btn-group">
+          <button id="cam-iso" class="btn-chip active" type="button" data-cam="iso">Izometrie</button>
+          <button id="cam-front" class="btn-chip" type="button" data-cam="front">Přední I/O</button>
+          <button id="cam-pcb" class="btn-chip" type="button" data-cam="pcb">Deska PCB</button>
+          <button id="cam-rear" class="btn-chip" type="button" data-cam="rear">Zadní Hot-Swap</button>
+          <button id="cam-top" class="btn-chip" type="button" data-cam="top">Shora</button>
+        </div>
+        <span class="dock-divider" aria-hidden="true"></span>
+        <div class="btn-group">
+          <button id="btn-labels" class="btn-chip active" type="button" aria-pressed="true">Popisky</button>
+          <button id="btn-airflow" class="btn-chip" type="button" aria-pressed="false">Airflow</button>
+          <button id="btn-autorotate" class="btn-chip" type="button" aria-pressed="false">Rotace</button>
+          <button id="btn-reset" class="btn-chip" type="button" title="Resetovat pohled, rozložení a viditelnost">Reset</button>
+          <button id="btn-quality" class="btn-chip" type="button" title="Přepnout kvalitu vykreslování (Crisp 2x / Balanced / Low)">Crisp 2x</button>
+          <button id="btn-audio" class="btn-chip btn-audio" type="button" aria-pressed="false" title="Zapnout/vypnout zvuk 40mm ventilátorů (výchozí ztlumeno)">🔇</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Interaction Hint -->
+    <div class="hint-pill">Tažením otáčet • Kolečkem přiblížit • Klik na díl vybere • Dvojklik reset</div>
+
+    <!-- Modal 1: Crisp Vector HTML/SVG Block Diagram, Hot-Swap Lab & RouterOS v7 CLI -->
+    <div id="lab-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="lab-title">
+      <div class="modal-backdrop" data-close-modal="lab-modal"></div>
+      <div class="modal-content modal-wide glass">
+        <div class="modal-header">
+          <h2 id="lab-title">Blokové schéma &amp; Hot-Swap / L3HW Lab</h2>
+          <button class="btn-icon" type="button" data-close-modal="lab-modal" aria-label="Zavřít dialog">✕</button>
+        </div>
+        <div class="modal-tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-modal-tab="lab-diagram">Blokové schéma (SVG)</button>
+          <button class="tab-btn" type="button" data-modal-tab="lab-hotswap">Hot-Swap &amp; L3HW Lab</button>
+          <button class="tab-btn" type="button" data-modal-tab="lab-cli">RouterOS v7 CLI</button>
+        </div>
+        <div class="modal-body modal-body-scroll">
+          <!-- Tab 1: Interactive Vector SVG Architecture Diagram -->
+          <div class="tab-panel active" data-modal-panel="lab-diagram">
+            <div class="svg-diagram-wrap">
+              <svg
+                id="crs518-block-svg"
+                viewBox="0 0 920 390"
+                class="block-svg"
+                role="img"
+                aria-label="Blokové schéma MikroTik CRS518-16XS-2XQ-RM"
+              >
+                <defs>
+                  <linearGradient id="asicGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0f2942" />
+                    <stop offset="100%" stop-color="#173b5c" />
+                  </linearGradient>
+                  <linearGradient id="cpuGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1b2436" />
+                    <stop offset="100%" stop-color="#253147" />
+                  </linearGradient>
+                  <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                  </marker>
+                  <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+                  </marker>
+                </defs>
+
+                <!-- High-Speed Front Ports (Left) -->
+                <g class="svg-node" data-focus-part="QSFP28_Cages_Heatsinks">
+                  <rect x="20" y="34" width="196" height="96" rx="10" fill="#102033" stroke="#22d3ee" stroke-width="1.6" />
+                  <text x="34" y="60" fill="#67e8f9" font-size="13" font-weight="700">2× 100G QSFP28</text>
+                  <text x="34" y="80" fill="#dbeafe" font-size="11">qsfp28-1-1, qsfp28-2-1</text>
+                  <text x="34" y="98" fill="#94a3b8" font-size="10.5">1×100G • 2×50G • 4×25G</text>
+                  <text x="34" y="115" fill="#f87171" font-size="10">Bez podpory 2×40G</text>
+                </g>
+
+                <g class="svg-node" data-focus-part="SFP28_Stacked_Cages_16x">
+                  <rect x="20" y="156" width="196" height="106" rx="10" fill="#102033" stroke="#38bdf8" stroke-width="1.6" />
+                  <text x="34" y="182" fill="#7dd3fc" font-size="13" font-weight="700">16× 25G SFP28</text>
+                  <text x="34" y="202" fill="#dbeafe" font-size="11">sfp28-1 až sfp28-16 (2×8)</text>
+                  <text x="34" y="220" fill="#94a3b8" font-size="10.5">25G • 10G • 2.5G • 1G</text>
+                  <text x="34" y="238" fill="#f87171" font-size="10">Bez podpory 5GBASE-R</text>
+                </g>
+
+                <!-- High-Speed SerDes Links -->
+                <line x1="216" y1="82" x2="292" y2="112" stroke="#22d3ee" stroke-width="3" marker-end="url(#arrowCyan)" marker-start="url(#arrowCyan)" />
+                <text x="224" y="75" fill="#67e8f9" font-size="10.5" font-weight="600">200 Gbps</text>
+
+                <line x1="216" y1="208" x2="292" y2="178" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrowCyan)" marker-start="url(#arrowCyan)" />
+                <text x="224" y="222" fill="#7dd3fc" font-size="10.5" font-weight="600">400 Gbps</text>
+
+                <!-- Center: Marvell Prestera Aldrin2 98DX8525 -->
+                <g class="svg-node" data-focus-part="ASIC_Marvell_98DX8525">
+                  <rect x="296" y="48" width="248" height="202" rx="12" fill="url(#asicGrad)" stroke="#38bdf8" stroke-width="2" />
+                  <text x="314" y="78" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="0.06em">SWITCHING ASIC</text>
+                  <text x="314" y="102" fill="#f8fafc" font-size="15.5" font-weight="700">Marvell Prestera Aldrin2</text>
+                  <text x="314" y="123" fill="#93c5fd" font-size="14" font-weight="700">98DX8525</text>
+                  <line x1="314" y1="136" x2="526" y2="136" stroke="rgba(148,163,184,0.28)" stroke-width="1" />
+                  <text x="314" y="158" fill="#e2e8f0" font-size="11.5">• Kapacita: 1,2 Tbps (600 Gbps)</text>
+                  <text x="314" y="177" fill="#e2e8f0" font-size="11.5">• Přeposílání: 600 Mpps line-rate</text>
+                  <text x="314" y="196" fill="#4ade80" font-size="11.5" font-weight="600">• L2 / L3 Hardware Offloading</text>
+                  <text id="svg-asic-live" x="314" y="226" fill="#67e8f9" font-size="11.5" font-weight="700">LIVE: 49 °C • L3HW ON • 248 Gbps</text>
+                </g>
+
+                <!-- 1 Gbps Internal Link -->
+                <line x1="544" y1="146" x2="624" y2="146" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="6 3" marker-end="url(#arrowAmber)" marker-start="url(#arrowAmber)" />
+                <text x="556" y="135" fill="#fbbf24" font-size="11" font-weight="700">1 Gbps</text>
+                <text x="550" y="164" fill="#94a3b8" font-size="9.5">CPU Link</text>
+
+                <!-- Right: Management CPU QCA9531 -->
+                <g class="svg-node" data-focus-part="Mgmt_CPU_QCA9531_IO">
+                  <rect x="628" y="48" width="272" height="148" rx="12" fill="url(#cpuGrad)" stroke="#fbbf24" stroke-width="1.6" />
+                  <text x="644" y="74" fill="#fbbf24" font-size="11" font-weight="700">MANAGEMENT CPU (CONTROL PLANE)</text>
+                  <text x="644" y="96" fill="#f8fafc" font-size="14.5" font-weight="700">Qualcomm QCA9531 (MIPSBE)</text>
+                  <text x="644" y="116" fill="#cbd5e1" font-size="11.5">1 jádro • 650 MHz • RouterOS v7 L6</text>
+                  <text x="644" y="136" fill="#93c5fd" font-size="11.5">128 MB DDR2 RAM • 32 MB SPI Flash</text>
+                  <text id="svg-cpu-live" x="644" y="166" fill="#fde68a" font-size="11" font-weight="600">SW routing limit: ~0,45 Gbps • CPU 14 %</text>
+                </g>
+
+                <!-- Management I/O under CPU -->
+                <g class="svg-node" data-focus-part="Mgmt_CPU_QCA9531_IO">
+                  <rect x="628" y="214" width="272" height="72" rx="10" fill="#131c2b" stroke="#64748b" stroke-width="1.4" />
+                  <text x="644" y="236" fill="#e2e8f0" font-size="11.5" font-weight="700">Správa &amp; Servisní I/O</text>
+                  <text x="644" y="255" fill="#94a3b8" font-size="10.8">• 1× 10/100 Mbps MGMT/BOOT RJ45</text>
+                  <text x="644" y="272" fill="#94a3b8" font-size="10.8">• 1× RS-232 Console • 1× USB 2.0 (1 A)</text>
+                </g>
+                <line x1="764" y1="196" x2="764" y2="214" stroke="#94a3b8" stroke-width="1.6" />
+
+                <!-- Bottom Bar: Hot-Swap Power 1+1 & 4x Cooling -->
+                <g class="svg-node" data-focus-part="HotSwap_PSUs_2x">
+                  <rect x="20" y="302" width="424" height="68" rx="10" fill="#0f231b" stroke="#22c55e" stroke-width="1.5" />
+                  <text x="36" y="326" fill="#4ade80" font-size="12.5" font-weight="700">2× Hot-Swap PSU 12POW150 (1+1 Redundance)</text>
+                  <text id="svg-psu-live" x="36" y="348" fill="#d1fae5" font-size="11.5">100–240 V AC → 12 V 12,5 A (150 W) • PSU1 32 W / PSU2 32 W</text>
+                </g>
+
+                <g class="svg-node" data-focus-part="HotSwap_Fans_4x">
+                  <rect x="466" y="302" width="434" height="68" rx="10" fill="#111d2f" stroke="#38bdf8" stroke-width="1.5" />
+                  <text x="482" y="326" fill="#7dd3fc" font-size="12.5" font-weight="700">4× Hot-Swap Fan MT-HotSwapFan (N+1 Front→Back)</text>
+                  <text id="svg-fan-live" x="482" y="348" fill="#dbeafe" font-size="11.5">40×40×28 mm PWM • Aktivní 4/4 • Průměr 4 650 RPM</text>
+                </g>
+              </svg>
+              <p class="diagram-hint">Tip: Kliknutím na libovolný blok ve schématu přejdeš přímo na danou komponentu ve 3D modelu.</p>
+            </div>
+          </div>
+
+          <!-- Tab 2: Interactive Hot-Swap & L3HW Offloading Lab -->
+          <div class="tab-panel" data-modal-panel="lab-hotswap">
+            <div class="lab-grid">
+              <div class="lab-card">
+                <h3>1+1 Redundantní zdroje (12POW150)</h3>
+                <p class="lab-sub">Vytáhni jeden nebo oba 150 W AC zdroje a sleduj 3D vysunutí vzadu i přechod zátěže 50/50 → 100 %.</p>
+                <div class="toggle-row">
+                  <button id="lab-psu1" class="lab-toggle on" type="button">PSU 1: Osazen</button>
+                  <button id="lab-psu2" class="lab-toggle on" type="button">PSU 2: Osazen</button>
+                </div>
+                <div id="lab-psu-metrics" class="metric-list"></div>
+              </div>
+
+              <div class="lab-card">
+                <h3>4× Hot-Swap ventilátory (MT-HotSwapFan)</h3>
+                <p class="lab-sub">Při vyjmutí 1–2 ventilátorů ostatní automaticky zvýší otáčky (N+1 kompenzace) a zastaví se daná větev Airflow.</p>
+                <div class="toggle-row fan-row">
+                  <button id="lab-fan-0" class="lab-toggle on" type="button">FAN 1</button>
+                  <button id="lab-fan-1" class="lab-toggle on" type="button">FAN 2</button>
+                  <button id="lab-fan-2" class="lab-toggle on" type="button">FAN 3</button>
+                  <button id="lab-fan-3" class="lab-toggle on" type="button">FAN 4</button>
+                </div>
+                <div id="lab-fan-metrics" class="metric-list"></div>
+              </div>
+
+              <div class="lab-card">
+                <h3>Optika QSFP28 / SFP28 &amp; L3HW Offloading</h3>
+                <p class="lab-sub">Přepni L3HW na ASICu 98DX8525 (600 Gbps) oproti SW routingu na CPU QCA9531 (~0,45 Gbps) nebo vysuň optiku.</p>
+                <div class="toggle-row">
+                  <button id="lab-l3hw" class="lab-toggle on" type="button">L3HW Offload: ZAP</button>
+                  <button id="lab-qsfp1" class="lab-toggle on" type="button">QSFP28-1: Osazen</button>
+                  <button id="lab-qsfp2" class="lab-toggle" type="button">QSFP28-2: Prázdný</button>
+                </div>
+                <div class="lab-controls-grid">
+                  <label class="lab-field">
+                    <span>QSFP28 režim (bez 2×40G)</span>
+                    <select id="lab-qsfp-mode">
+                      <option value="1x100G">1×100G (100 Gbps)</option>
+                      <option value="2x50G">2×50G (100 Gbps)</option>
+                      <option value="1x50G">1×50G (50 Gbps)</option>
+                      <option value="1x40G">1×40G (40 Gbps)</option>
+                      <option value="4x25G">4×25G Breakout (100 Gbps)</option>
+                      <option value="4x10G">4×10G Breakout (40 Gbps)</option>
+                      <option value="4x1G">4×1G Breakout (4 Gbps)</option>
+                    </select>
+                  </label>
+                  <label class="lab-field">
+                    <span>SFP28 rychlost (bez 5G)</span>
+                    <select id="lab-sfp-speed">
+                      <option value="25">25G (SFP28)</option>
+                      <option value="10">10G (SFP+)</option>
+                      <option value="2.5">2.5G</option>
+                      <option value="1">1G (SFP)</option>
+                    </select>
+                  </label>
+                  <label class="lab-field">
+                    <span>Aktivní SFP28 porty: <strong id="lab-sfp-count-val">12</strong>/16</span>
+                    <input id="lab-sfp-count" type="range" min="0" max="16" step="1" value="12" />
+                  </label>
+                  <label class="lab-field">
+                    <span>Zátěž provozu: <strong id="lab-traffic-val">62 %</strong></span>
+                    <input id="lab-traffic" type="range" min="0" max="100" step="1" value="62" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="lab-card">
+                <h3>Živé výstupy &amp; hardwarové alarmy</h3>
+                <div id="lab-switch-metrics" class="metric-list"></div>
+                <div id="lab-alerts" class="alert-box"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: RouterOS v7 CLI Presets -->
+          <div class="tab-panel" data-modal-panel="lab-cli">
+            <div class="cli-tabs">
+              <button class="btn-chip active" type="button" data-cli-key="l3hw">L3HW Offloading</button>
+              <button class="btn-chip" type="button" data-cli-key="vlan">VLAN 802.1Q</button>
+              <button class="btn-chip" type="button" data-cli-key="mlag">MLAG 2×100G</button>
+              <button class="btn-chip" type="button" data-cli-key="breakout">QSFP28 Breakout</button>
+            </div>
+            <div class="cli-card">
+              <div class="cli-head">
+                <div>
+                  <h3 id="cli-title">L3 Hardware Offloading (98DX8525)</h3>
+                  <p id="cli-summary" class="lab-sub"></p>
+                </div>
+                <button id="btn-cli-copy" class="btn-chip" type="button">Kopírovat</button>
+              </div>
+              <pre class="cli-code"><code id="cli-code"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 2: Cycles WebP Gallery & 360° Turntable MP4 -->
+    <div id="gallery-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+      <div class="modal-backdrop" data-close-modal="gallery-modal"></div>
+      <div class="modal-content glass">
+        <div class="modal-header">
+          <h2 id="gallery-title">Blender Cycles rendery (WebP) &amp; 360° video</h2>
+          <button class="btn-icon" type="button" data-close-modal="gallery-modal" aria-label="Zavřít galerii">✕</button>
+        </div>
+        <div class="modal-tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-gallery-tab="assembled">Čelní složený</button>
+          <button class="tab-btn" type="button" data-gallery-tab="exploded">Exploded Teardown</button>
+          <button class="tab-btn" type="button" data-gallery-tab="rear">Zadní Hot-Swap</button>
+          <button class="tab-btn" type="button" data-gallery-tab="pcb">PCB &amp; ASIC</button>
+          <button class="tab-btn" type="button" data-gallery-tab="video">360° Turntable MP4</button>
+        </div>
+        <div class="modal-body">
+          <div class="tab-panel active" data-gallery-panel="assembled">
+            <img src="assets/render_assembled_front.webp" alt="MikroTik CRS518-16XS-2XQ-RM čelní render složeného switche" loading="lazy" />
+          </div>
+          <div class="tab-panel" data-gallery-panel="exploded">
+            <img src="assets/render_exploded_teardown.webp" alt="MikroTik CRS518-16XS-2XQ-RM rozložený 3D teardown render" loading="lazy" />
+          </div>
+          <div class="tab-panel" data-gallery-panel="rear">
+            <img src="assets/render_rear_hotswap.webp" alt="MikroTik CRS518-16XS-2XQ-RM zadní strana se 2× 12POW150 a 4× MT-HotSwapFan" loading="lazy" />
+          </div>
+          <div class="tab-panel" data-gallery-panel="pcb">
+            <img src="assets/render_pcb_asic_closeup.webp" alt="MikroTik CRS518-16XS-2XQ-RM detail základní desky PCB a ASICu Marvell 98DX8525" loading="lazy" />
+          </div>
+          <div class="tab-panel" data-gallery-panel="video">
+            <video id="turntable-video" src="assets/turntable_360.mp4" controls loop playsinline preload="metadata"></video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js?v=1"></script>
+</body>
+</html>

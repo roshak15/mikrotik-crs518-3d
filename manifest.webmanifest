@@ -1,0 +1,10 @@
+{
+  "name": "MikroTik CRS518-16XS-2XQ-RM 3D",
+  "short_name": "CRS518 3D",
+  "description": "Interaktivní rozebíratelný 3D model 1U switche MikroTik CRS518-16XS-2XQ-RM (16× 25G SFP28, 2× 100G QSFP28, 1,2 Tbps L3HW).",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080b11",
+  "theme_color": "#0a0d14",
+  "lang": "cs"
+}

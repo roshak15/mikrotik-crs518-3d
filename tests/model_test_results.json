@@ -1,0 +1,152 @@
+{
+  "schema": "crs518_model_qa_v1",
+  "status": "PASS",
+  "duration_sec": 24.57,
+  "colab_gpu": "NVIDIA A100-SXM4-80GB, 81920 MiB, 74678 MiB",
+  "glb": {
+    "size_mb": 2.981,
+    "limit_mb": 5.0,
+    "total_tris": 48138,
+    "blend_tris": 48138,
+    "limit_tris": 180000,
+    "primitives_with_tangent": 101,
+    "primitives_total": 101,
+    "has_ktx2": true,
+    "has_meshopt": true,
+    "has_transmission": false,
+    "extensions_used": [
+      "EXT_meshopt_compression",
+      "KHR_materials_clearcoat",
+      "KHR_materials_emissive_strength",
+      "KHR_mesh_quantization",
+      "KHR_texture_basisu"
+    ],
+    "images": {
+      "total": 8,
+      "ktx2_count": 8,
+      "uastc_count": 8,
+      "zstd_count": 8,
+      "max_px": 2048,
+      "non_ktx2": []
+    },
+    "nodes_present": "26/26",
+    "missing_nodes": [],
+    "led_materials_present": "6/6",
+    "missing_leds": [],
+    "animations": [
+      {
+        "name": "ExplodedView",
+        "channels": 17
+      }
+    ],
+    "sha256_parity_with_colab": true
+  },
+  "gltf_validator": {
+    "validator_version": "2.0.0-dev.3.10",
+    "numErrors": 0,
+    "numWarnings_total": 16,
+    "numWarnings_non_ktx2": 0,
+    "tangent_space_warnings": 0,
+    "code_counts": {
+      "UNSUPPORTED_EXTENSION": 2,
+      "VALUE_NOT_IN_LIST": 8,
+      "UNUSED_MESH_TANGENT": 93,
+      "UNUSED_OBJECT": 86,
+      "IMAGE_UNRECOGNIZED_FORMAT": 8
+    },
+    "errors": [],
+    "non_ktx2_warnings": []
+  },
+  "geometry": {
+    "spec_chassis_mm": [
+      443.0,
+      265.0,
+      44.5
+    ],
+    "actual_chassis_mm": [
+      444.0,
+      265.75,
+      44.5
+    ],
+    "chassis_deltas_mm": [
+      1.0,
+      0.75,
+      0.0
+    ],
+    "spec_overall_mm": [
+      482.6,
+      287.5,
+      44.5
+    ],
+    "overall_assembled_mm": [
+      482.6,
+      287.5,
+      44.88
+    ],
+    "overall_deltas_mm": [
+      0.0,
+      0.0,
+      0.38
+    ],
+    "tolerance_mm": 2.0,
+    "dims_pass": true,
+    "frame1_min_z_mm": 0.0,
+    "min_z_pass": true,
+    "frame60_parts_checked": 13,
+    "frame60_aabb_overlaps": 0,
+    "frame60_overlaps_detail": []
+  },
+  "media": {
+    "webps": {
+      "all_pass": true,
+      "files": {
+        "render_assembled_front.webp": {
+          "exists": true,
+          "format": "WEBP",
+          "width": 1920,
+          "height": 1080,
+          "size_kb": 76.2,
+          "pass": true
+        },
+        "render_exploded_teardown.webp": {
+          "exists": true,
+          "format": "WEBP",
+          "width": 1920,
+          "height": 1080,
+          "size_kb": 74.8,
+          "pass": true
+        },
+        "render_rear_hotswap.webp": {
+          "exists": true,
+          "format": "WEBP",
+          "width": 1920,
+          "height": 1080,
+          "size_kb": 78.2,
+          "pass": true
+        },
+        "render_pcb_asic_closeup.webp": {
+          "exists": true,
+          "format": "WEBP",
+          "width": 1920,
+          "height": 1080,
+          "size_kb": 220.5,
+          "pass": true
+        }
+      }
+    },
+    "turntable_mp4": {
+      "size_mb": 1.088,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1280,
+      "height": 720,
+      "fps": 24.0,
+      "duration_sec": 3.0,
+      "faststart": true,
+      "moov_offset": 32,
+      "mdat_offset": 1556,
+      "pass": true
+    }
+  },
+  "failures": []
+}

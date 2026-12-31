@@ -1,0 +1,691 @@
+{
+  "schema_version": "1.0.0",
+  "project": "mikrotik-crs518-3d",
+  "product": {
+    "manufacturer": "MikroTik",
+    "model": "CRS518-16XS-2XQ-RM",
+    "series": "Cloud Router Switch (CRS5xx)",
+    "form_factor": "1U 19-inch Rackmount Enterprise Switch",
+    "official_urls": [
+      "https://mikrotik.com/product/crs518_16xs_2xq",
+      "https://manual.mikrotik.com/hardware/crs518-16xs-2xq-rm/"
+    ],
+    "hardware_specs": {
+      "switch_asic": {
+        "vendor": "Marvell",
+        "family": "Prestera Aldrin2",
+        "part_number": "98DX8525",
+        "switching_capacity_tbps": 1.2,
+        "non_blocking_throughput_gbps": 600,
+        "forwarding_rate_mpps": 600,
+        "features": [
+          "L2/L3 Hardware Offloading (L3HW)",
+          "MLAG / LACP / VLAN / ACL",
+          "25G/100G SerDes Direct Lanes"
+        ]
+      },
+      "management_cpu": {
+        "vendor": "Qualcomm Atheros",
+        "part_number": "QCA9531",
+        "architecture": "MIPSBE",
+        "cores": 1,
+        "clock_mhz": 650,
+        "ram_mb": 128,
+        "ram_legacy_rev_mb": 64,
+        "flash_mb": 32,
+        "flash_legacy_rev_mb": 16,
+        "asic_interconnect": "1 Gbps internal management link to 98DX8525"
+      },
+      "os": "RouterOS v7 (License level 6)",
+      "ports_summary": {
+        "qsfp28_100g": 2,
+        "sfp28_25g": 16,
+        "console_rj45": "1x RS-232 Serial (115200 8N1)",
+        "mgmt_boot_rj45": "1x 10/100 Mbps Ethernet (direct to QCA9531)",
+        "usb": "1x USB 2.0 Type-A (vertical, max 1A, USB Power Reset)",
+        "reset": "1x recessed pinhole button"
+      },
+      "power": {
+        "psu_count": 2,
+        "psu_model": "12POW150",
+        "hot_swap": true,
+        "redundant": true,
+        "ac_input": "100-240 V AC, 47-63 Hz",
+        "dc_output": "12 V DC, 12.5 A (150 W each)",
+        "inlet_type": "IEC 60320 C14",
+        "max_power_consumption_w": 77,
+        "max_power_without_attachments_w": 45
+      },
+      "cooling": {
+        "fan_count": 4,
+        "fan_model": "MT-HotSwapFan",
+        "fan_size_mm": [40.0, 40.0, 28.0],
+        "hot_swap": true,
+        "airflow": "Front-to-Back (intake via front V/Lambda chevron vents & cages, exhaust through 4x rear hot-swap fans)"
+      },
+      "rack_mount_kit": "K-54 19-inch Rackmount Ears",
+      "operating_temp_c": [-40, 70]
+    }
+  },
+  "coordinate_system": {
+    "blender_right_handed": {
+      "x_plus": "Right (when facing front panel)",
+      "x_minus": "Left (when facing front panel)",
+      "y_minus": "Front facing (maps to +Z in glTF with export_yup=True)",
+      "y_plus": "Rear facing (maps to -Z in glTF with export_yup=True)",
+      "z_plus": "Up (maps to +Y in glTF with export_yup=True)",
+      "bottom_z_frame1_mm": 0.0
+    },
+    "unit_scale": "1 Blender unit = 1 meter (spec dimensions in mm, divide by 1000.0 in bpy)"
+  },
+  "dimensions_mm": {
+    "chassis_width_x": 443.0,
+    "chassis_depth_y": 265.0,
+    "chassis_height_z": 44.5,
+    "with_rack_ears_width_x": 482.6,
+    "rack_ear_overhang_each_side_x": 19.8,
+    "chassis_x_range": [-221.5, 221.5],
+    "chassis_y_range": [-132.5, 132.5],
+    "chassis_z_range": [0.0, 44.5],
+    "overall_assembled_with_optics_and_handles_mm": {
+      "width_x": 482.6,
+      "depth_y": 287.5,
+      "height_z": 44.5
+    }
+  },
+  "animation": {
+    "fps": 24,
+    "assembled_frame": 1,
+    "exploded_frame": 60,
+    "interpolation": "BEZIER",
+    "clip_name": "ExplodedView"
+  },
+  "materials_palette": {
+    "chassis_top_cover_hex": "#E6E8EC",
+    "front_faceplate_hex": "#E4E6EA",
+    "chassis_base_tray_hex": "#7A7F88",
+    "rack_ears_k54_hex": "#8B919A",
+    "pcb_soldermask_hex": "#0E4A3E",
+    "heatsink_anodized_silver_hex": "#C8CDD4",
+    "heatsink_anodized_black_hex": "#23262B",
+    "cage_stainless_hex": "#BFC5CC",
+    "psu_latch_green_hex": "#22A84D",
+    "optic_qsfp28_pulltab_hex": "#20B8C8",
+    "optic_sfp28_bail_aqua_hex": "#1AA6B7",
+    "optic_sfp28_bail_amber_hex": "#D98A2B"
+  },
+  "animated_led_materials": [
+    {
+      "name": "MT_LED_PWR1",
+      "role": "Primary PSU1 Power Status",
+      "color_rgba": [0.1, 0.95, 0.25, 1.0],
+      "default_emission_strength": 6.0,
+      "behavior": "steady_on"
+    },
+    {
+      "name": "MT_LED_PWR2",
+      "role": "Redundant PSU2 Power Status",
+      "color_rgba": [0.1, 0.95, 0.25, 1.0],
+      "default_emission_strength": 6.0,
+      "behavior": "steady_on"
+    },
+    {
+      "name": "MT_LED_FAULT",
+      "role": "Hardware/Thermal/PSU Fault Indicator",
+      "color_rgba": [0.98, 0.35, 0.05, 1.0],
+      "default_emission_strength": 0.35,
+      "behavior": "standby_dim_alert_pulse"
+    },
+    {
+      "name": "MT_LED_USR",
+      "role": "User Programmable Status LED",
+      "color_rgba": [0.15, 0.65, 1.0, 1.0],
+      "default_emission_strength": 4.5,
+      "behavior": "slow_heartbeat"
+    },
+    {
+      "name": "MT_LED_QSFP_Act",
+      "role": "100G QSFP28 Link/Activity LEDs",
+      "color_rgba": [0.12, 0.95, 0.32, 1.0],
+      "default_emission_strength": 7.0,
+      "behavior": "high_speed_link_blink"
+    },
+    {
+      "name": "MT_LED_SFP_Act",
+      "role": "25G SFP28 Link/Activity LEDs",
+      "color_rgba": [0.15, 0.92, 0.35, 1.0],
+      "default_emission_strength": 6.5,
+      "behavior": "traffic_burst_blink"
+    }
+  ],
+  "front_panel_layout": {
+    "uv_mapping": {
+      "width_mm": 443.0,
+      "height_mm": 44.5,
+      "texture_px": [2048, 256],
+      "u_formula": "(x_mm + 221.5) / 443.0",
+      "v_formula": "z_mm / 44.5",
+      "pil_x_formula": "u * 2048",
+      "pil_y_formula": "(1.0 - v) * 256"
+    },
+    "chevron_vent_band": {
+      "x_from_left_mm": [10.0, 433.0],
+      "z_mm": [37.5, 42.5],
+      "u_range": [0.02257, 0.97743],
+      "v_range": [0.8427, 0.95506],
+      "pattern": "Alternating V / Lambda triangular perforations (MikroTik signature upper lip)"
+    },
+    "qsfp28_ports": [
+      {
+        "id": "qsfp28-1-1",
+        "label": "1",
+        "x_from_left_mm": [18.0, 38.2],
+        "center_x_mm": -193.4,
+        "z_mm": [8.5, 19.7],
+        "center_z_mm": 14.1,
+        "u_range": [0.04063, 0.08623],
+        "v_range": [0.19101, 0.4427],
+        "led_positions_mm": [[-197.4, 23.5], [-189.4, 23.5]]
+      },
+      {
+        "id": "qsfp28-2-1",
+        "label": "2",
+        "x_from_left_mm": [43.0, 63.2],
+        "center_x_mm": -168.4,
+        "z_mm": [8.5, 19.7],
+        "center_z_mm": 14.1,
+        "u_range": [0.09707, 0.14266],
+        "v_range": [0.19101, 0.4427],
+        "led_positions_mm": [[-172.4, 23.5], [-164.4, 23.5]]
+      }
+    ],
+    "sfp28_columns": [
+      {
+        "col": 1,
+        "block": 1,
+        "top_port": "sfp28-1",
+        "bottom_port": "sfp28-2",
+        "x_from_left_mm": [76.5, 90.5],
+        "center_x_mm": -138.0,
+        "u_range": [0.17269, 0.20429],
+        "top_z_mm": [20.2, 30.7],
+        "top_v_range": [0.45393, 0.68989],
+        "bottom_z_mm": [6.8, 17.3],
+        "bottom_v_range": [0.15281, 0.38876]
+      },
+      {
+        "col": 2,
+        "block": 1,
+        "top_port": "sfp28-3",
+        "bottom_port": "sfp28-4",
+        "x_from_left_mm": [92.0, 106.0],
+        "center_x_mm": -122.5,
+        "u_range": [0.20767, 0.23928],
+        "top_z_mm": [20.2, 30.7],
+        "top_v_range": [0.45393, 0.68989],
+        "bottom_z_mm": [6.8, 17.3],
+        "bottom_v_range": [0.15281, 0.38876]
+      },
+      {
+        "col": 3,
+        "block": 1,
+        "top_port": "sfp28-5",
+        "bottom_port": "sfp28-6",
+        "x_from_left_mm": [107.5, 121.5],
+        "center_x_mm": -107.0,
+        "u_range": [0.24266, 0.27427],
+        "top_z_mm": [20.2, 30.7],
+        "top_v_range": [0.45393, 0.68989],
+        "bottom_z_mm": [6.8, 17.3],
+        "bottom_v_range": [0.15281, 0.38876]
+      },
+      {
+        "col": 4,
+        "block": 1,
+        "top_port": "sfp28-7",
+        "bottom_port": "sfp28-8",
+        "x_from_left_mm": [123.0, 137.0],
+        "center_x_mm": -91.5,
+        "u_range": [0.27765, 0.30926],
+        "top_z_mm": [20.2, 30.7],
+        "top_v_range": [0.45393, 0.68989],
+        "bottom_z_mm": [6.8, 17.3],
+        "bottom_v_range": [0.15281, 0.38876]
+      },
+      {
+        "col": 5,
+        "block": 2,
+        "top_port": "sfp28-9",
+        "bottom_port": "sfp28-10",
+        "x_from_left_mm": [142.5, 156.5],
+        "center_x_mm": -72.0,
+        "u_range": [0.32167, 0.35327],
+        "top_z_mm": [20.2, 30.7],
+        "top_v_range": [0.45393, 0.68989],
+        "bottom_z_mm": [6.8, 17.3],
+        "bottom_v_range": [0.15281, 0.38876]
+      },
+      {
+        "col": 6,
+        "block": 2,
+        "top_port": "sfp28-11",
+        "bottom_port": "sfp28-12",
+        "x_from_left_mm": [158.0, 172.0],
+        "center_x_mm": -56.5,
+        "u_range": [0.35666, 0.38826],
+        "top_z_mm": [20.2, 30.7],
+        "top_v_range": [0.45393, 0.68989],
+        "bottom_z_mm": [6.8, 17.3],
+        "bottom_v_range": [0.15281, 0.38876]
+      },
+      {
+        "col": 7,
+        "block": 2,
+        "top_port": "sfp28-13",
+        "bottom_port": "sfp28-14",
+        "x_from_left_mm": [173.5, 187.5],
+        "center_x_mm": -41.0,
+        "u_range": [0.39165, 0.42325],
+        "top_z_mm": [20.2, 30.7],
+        "top_v_range": [0.45393, 0.68989],
+        "bottom_z_mm": [6.8, 17.3],
+        "bottom_v_range": [0.15281, 0.38876]
+      },
+      {
+        "col": 8,
+        "block": 2,
+        "top_port": "sfp28-15",
+        "bottom_port": "sfp28-16",
+        "x_from_left_mm": [189.0, 203.0],
+        "center_x_mm": -25.5,
+        "u_range": [0.42664, 0.45824],
+        "top_z_mm": [20.2, 30.7],
+        "top_v_range": [0.45393, 0.68989],
+        "bottom_z_mm": [6.8, 17.3],
+        "bottom_v_range": [0.15281, 0.38876]
+      }
+    ],
+    "rj45_stacked": {
+      "x_from_left_mm": [217.0, 233.0],
+      "center_x_mm": 3.5,
+      "u_range": [0.48984, 0.52596],
+      "console_top": {
+        "label": "CONSOLE",
+        "z_mm": [19.5, 31.5],
+        "center_z_mm": 25.5,
+        "v_range": [0.4382, 0.70787]
+      },
+      "mgmt_bottom": {
+        "label": "MGMT/BOOT",
+        "z_mm": [6.0, 18.0],
+        "center_z_mm": 12.0,
+        "v_range": [0.13483, 0.40449]
+      }
+    },
+    "reset_pinhole": {
+      "label": "RESET",
+      "x_from_left_mm": 244.0,
+      "center_x_mm": 22.5,
+      "center_z_mm": 16.0,
+      "diameter_mm": 2.4,
+      "u": 0.55079,
+      "v": 0.35955
+    },
+    "usb_port": {
+      "label": "USB",
+      "orientation": "vertical",
+      "x_from_left_mm": [256.0, 262.5],
+      "center_x_mm": 37.75,
+      "z_mm": [11.5, 25.5],
+      "center_z_mm": 18.5,
+      "u_range": [0.57788, 0.59255],
+      "v_range": [0.25843, 0.57303]
+    },
+    "status_leds": {
+      "x_from_left_mm": 276.0,
+      "center_x_mm": 54.5,
+      "u": 0.62302,
+      "diameter_mm": 2.2,
+      "items": [
+        {"label": "PWR1", "material": "MT_LED_PWR1", "z_mm": 27.5, "v": 0.61798},
+        {"label": "PWR2", "material": "MT_LED_PWR2", "z_mm": 22.0, "v": 0.49438},
+        {"label": "FAULT", "material": "MT_LED_FAULT", "z_mm": 16.5, "v": 0.37079},
+        {"label": "USR", "material": "MT_LED_USR", "z_mm": 11.0, "v": 0.24719}
+      ]
+    },
+    "branding_zone": {
+      "x_from_left_mm": [325.0, 428.0],
+      "u_range": [0.73363, 0.96614],
+      "z_mm": [8.0, 31.0],
+      "v_range": [0.17978, 0.69663],
+      "logo_text": "MikroTik",
+      "model_text": "CRS518-16XS-2XQ"
+    }
+  },
+  "rear_panel_layout": {
+    "note": "Viewed from rear (+Y looking toward -Y), viewer left is +X and viewer right is -X.",
+    "psu_bays": [
+      {
+        "node": "PSU_Module_1",
+        "model": "12POW150",
+        "x_range_mm": [138.0, 212.0],
+        "y_range_mm": [-32.5, 140.5],
+        "z_range_mm": [2.5, 41.5]
+      },
+      {
+        "node": "PSU_Module_2",
+        "model": "12POW150",
+        "x_range_mm": [60.0, 134.0],
+        "y_range_mm": [-32.5, 140.5],
+        "z_range_mm": [2.5, 41.5]
+      }
+    ],
+    "fan_bays": [
+      {
+        "node": "Fan_Module_1",
+        "model": "MT-HotSwapFan",
+        "x_range_mm": [-14.0, 38.0],
+        "y_range_mm": [90.5, 138.5],
+        "z_range_mm": [2.5, 42.0]
+      },
+      {
+        "node": "Fan_Module_2",
+        "model": "MT-HotSwapFan",
+        "x_range_mm": [-72.0, -20.0],
+        "y_range_mm": [90.5, 138.5],
+        "z_range_mm": [2.5, 42.0]
+      },
+      {
+        "node": "Fan_Module_3",
+        "model": "MT-HotSwapFan",
+        "x_range_mm": [-130.0, -78.0],
+        "y_range_mm": [90.5, 138.5],
+        "z_range_mm": [2.5, 42.0]
+      },
+      {
+        "node": "Fan_Module_4",
+        "model": "MT-HotSwapFan",
+        "x_range_mm": [-188.0, -136.0],
+        "y_range_mm": [90.5, 138.5],
+        "z_range_mm": [2.5, 42.0]
+      }
+    ],
+    "grounding_lug": {
+      "label": "GND",
+      "center_mm": [-208.0, 132.5, 18.0]
+    }
+  },
+  "glb_nodes": [
+    {
+      "id": "Chassis_Top_Cover",
+      "display_name": "Chassis Top Cover (CRS Lid)",
+      "category": "enclosure",
+      "description": "Matte white/light-silver (#E6E8EC) powder-coated top lid with embossed CLOUD ROUTER SWITCH typography, wrapping down upper side flanges with stepped seam, M3 countersunk screws, and front-top-right Status_Telemetry_Plate.",
+      "bbox_mm": [-221.5, -131.5, 18.0, 221.5, 132.5, 44.8],
+      "assembled_center_mm": [0.0, 0.5, 31.4],
+      "exploded_offset_mm": [0.0, 0.0, 192.0],
+      "children": [
+        {
+          "id": "Status_Telemetry_Plate",
+          "description": "Front-top-right dynamic CanvasTexture telemetry plate with upright (0,0)-(1,1) UV mapping.",
+          "bbox_mm": [108.0, -118.0, 44.5, 204.0, -74.0, 44.8],
+          "local_exploded_offset_mm": [0.0, 0.0, 0.0]
+        }
+      ]
+    },
+    {
+      "id": "Front_IO_Faceplate",
+      "display_name": "Front I/O Faceplate & Chevron Vents",
+      "category": "enclosure",
+      "description": "Precision-cut light-gray faceplate with signature full-width MikroTik V/Lambda chevron upper vents, port cutouts, silkscreen legends, branding badge, and physical status LED lenses.",
+      "bbox_mm": [-221.5, -132.5, 0.5, 221.5, -128.5, 44.0],
+      "assembled_center_mm": [0.0, -130.5, 22.25],
+      "exploded_offset_mm": [0.0, -95.0, 0.0],
+      "children": []
+    },
+    {
+      "id": "Rack_Ears_K54",
+      "display_name": "K-54 19\" Rackmount Ears",
+      "category": "mechanical",
+      "description": "Pair of heavy-gauge galvanized steel 19-inch EIA-310 rackmount brackets expanding width from 443.0 mm to 482.6 mm with slotted mounting holes and M3 chassis fasteners.",
+      "bbox_mm": [-241.3, -132.5, 1.0, 241.3, -82.5, 43.5],
+      "assembled_center_mm": [0.0, -107.5, 22.25],
+      "exploded_offset_mm": [0.0, -65.0, 0.0],
+      "children": [
+        {
+          "id": "Rack_Ear_Left",
+          "description": "Left K-54 19-inch rackmount ear (-X side).",
+          "bbox_mm": [-241.3, -132.5, 1.0, -220.0, -82.5, 43.5],
+          "local_exploded_offset_mm": [-45.0, 0.0, 0.0]
+        },
+        {
+          "id": "Rack_Ear_Right",
+          "description": "Right K-54 19-inch rackmount ear (+X side).",
+          "bbox_mm": [220.0, -132.5, 1.0, 241.3, -82.5, 43.5],
+          "local_exploded_offset_mm": [45.0, 0.0, 0.0]
+        }
+      ]
+    },
+    {
+      "id": "Pluggable_Optics_Kit",
+      "display_name": "Pluggable Optical Transceivers (100G + 25G)",
+      "category": "optics",
+      "description": "1x MikroTik XQ+85MP01D 100G QSFP28 SR4 module (aqua pull-tab) and 2x MikroTik XS+85LC01D / XS+DA0001 25G SFP28 modules with color-coded bail latches.",
+      "bbox_mm": [-202.6, -147.0, 7.8, -131.3, -75.0, 29.7],
+      "assembled_center_mm": [-166.95, -111.0, 18.75],
+      "exploded_offset_mm": [0.0, -175.0, 0.0],
+      "children": [
+        {
+          "id": "Optic_QSFP28_1",
+          "description": "100G QSFP28 SR4 transceiver (XQ+85MP01D) inserted in qsfp28-1-1 with turquoise pull-tab.",
+          "bbox_mm": [-202.6, -147.0, 9.8, -184.2, -75.0, 18.4],
+          "local_exploded_offset_mm": [0.0, -10.0, 0.0]
+        },
+        {
+          "id": "Optic_SFP28_1",
+          "description": "25G SFP28 SR transceiver (XS+85LC01D) inserted in sfp28-1 (col 1 top) with aqua bail latch.",
+          "bbox_mm": [-144.7, -145.5, 21.2, -131.3, -89.0, 29.7],
+          "local_exploded_offset_mm": [0.0, 0.0, 0.0]
+        },
+        {
+          "id": "Optic_SFP28_2",
+          "description": "25G SFP28 transceiver (XS+85LC01D / XS+DA0001) inserted in sfp28-2 (col 1 bottom) with amber/gold bail latch.",
+          "bbox_mm": [-144.7, -145.5, 7.8, -131.3, -89.0, 16.3],
+          "local_exploded_offset_mm": [0.0, 0.0, 0.0]
+        }
+      ]
+    },
+    {
+      "id": "QSFP28_Cages_Heatsinks",
+      "display_name": "2x 100G QSFP28 Cages & Riding Heatsinks",
+      "category": "ports",
+      "description": "Dual 100G QSFP28 shielded stainless-steel cages with EMI gasket springs, internal 38-pin gold card-edge connectors, and signature tall finned aluminum riding heatsinks clamped on top.",
+      "bbox_mm": [-204.5, -129.0, 6.8, -157.5, -56.0, 39.5],
+      "assembled_center_mm": [-181.0, -92.5, 23.15],
+      "exploded_offset_mm": [-25.0, -15.0, 140.0],
+      "children": []
+    },
+    {
+      "id": "SFP28_Stacked_Cages_16x",
+      "display_name": "16x 25G SFP28 Stacked 2x1 Cages",
+      "category": "ports",
+      "description": "Two 2x4 ganged stacked SFP28 stainless-steel cage assemblies (16 ports total, odd top / even bottom) with perimeter EMI spring fingers, internal 20-pin connectors, and light-pipe guide housings.",
+      "bbox_mm": [-146.0, -129.0, 6.0, -17.5, -74.0, 31.8],
+      "assembled_center_mm": [-81.75, -101.5, 18.9],
+      "exploded_offset_mm": [0.0, -15.0, 140.0],
+      "children": []
+    },
+    {
+      "id": "ASIC_Marvell_98DX8525",
+      "display_name": "Marvell Prestera Aldrin2 98DX8525 ASIC & Heatsink",
+      "category": "silicon",
+      "description": "Marvell Prestera Aldrin2 98DX8525 1.2 Tbps switching ASIC BGA package topped with compact extruded anodized aluminum finned heatsink, thermal pad, and spring-loaded mounting pins.",
+      "bbox_mm": [-142.0, -42.0, 6.8, -60.0, 40.0, 34.5],
+      "assembled_center_mm": [-101.0, -1.0, 20.65],
+      "exploded_offset_mm": [0.0, 15.0, 140.0],
+      "children": []
+    },
+    {
+      "id": "Mgmt_CPU_QCA9531_IO",
+      "display_name": "Qualcomm QCA9531 Management CPU & I/O Block",
+      "category": "silicon",
+      "description": "Qualcomm Atheros QCA9531 650 MHz MIPSBE management SoC, 128 MB DDR2 DRAM, 32 MB SPI Flash, stacked Console/Mgmt RJ45 jack, vertical USB-A receptacle, tactile Reset switch, and 4x LED light pipes.",
+      "bbox_mm": [-5.0, -129.0, 6.0, 82.0, -48.0, 32.0],
+      "assembled_center_mm": [38.5, -88.5, 19.0],
+      "exploded_offset_mm": [25.0, -15.0, 140.0],
+      "children": []
+    },
+    {
+      "id": "PCB_Main_Switchboard",
+      "display_name": "Main Multi-Layer Switchboard PCB",
+      "category": "pcb",
+      "description": "Dark emerald/teal FR-4 multi-layer mainboard with matched-impedance 25G differential SerDes trace bundles, multi-phase VRM inductors/polymer capacitors, clock tree, and ENIG mounting pads.",
+      "bbox_mm": [-214.0, -124.0, 5.0, 115.0, 68.0, 15.0],
+      "assembled_center_mm": [-49.5, -28.0, 10.0],
+      "exploded_offset_mm": [0.0, 0.0, 58.0],
+      "children": []
+    },
+    {
+      "id": "Internal_Fan_PSU_Backplanes",
+      "display_name": "Fan & PSU Power Distribution Backplanes",
+      "category": "pcb",
+      "description": "Rear 4-channel hot-swap fan distribution PCB connected via flat FFC/IDC ribbon cable plus redundant 12V dual-PSU blind-mate backplane board with heavy-gauge 12V power bus harness.",
+      "bbox_mm": [-196.0, -38.0, 5.0, 212.0, 88.0, 38.0],
+      "assembled_center_mm": [8.0, 25.0, 21.5],
+      "exploded_offset_mm": [0.0, 15.0, 90.0],
+      "children": []
+    },
+    {
+      "id": "HotSwap_Fans_4x",
+      "display_name": "4x Hot-Swap Fan Modules (MT-HotSwapFan)",
+      "category": "cooling",
+      "description": "Four tool-less hot-swap 40x40x28 mm high-static-pressure axial fan modules with protective black grilles, thumb-release latches, extraction handles, and rear blind-mate connectors.",
+      "bbox_mm": [-188.0, 90.5, 2.5, 38.0, 138.5, 42.0],
+      "assembled_center_mm": [-75.0, 114.5, 22.25],
+      "exploded_offset_mm": [0.0, 110.0, 0.0],
+      "children": [
+        {
+          "id": "Fan_Module_1",
+          "description": "Hot-Swap Fan Module 1 (rear bay 1, center X=+12 mm).",
+          "bbox_mm": [-14.0, 90.5, 2.5, 38.0, 138.5, 42.0],
+          "local_exploded_offset_mm": [0.0, 0.0, 0.0]
+        },
+        {
+          "id": "Fan_Module_2",
+          "description": "Hot-Swap Fan Module 2 (rear bay 2, center X=-46 mm).",
+          "bbox_mm": [-72.0, 90.5, 2.5, -20.0, 138.5, 42.0],
+          "local_exploded_offset_mm": [0.0, 0.0, 0.0]
+        },
+        {
+          "id": "Fan_Module_3",
+          "description": "Hot-Swap Fan Module 3 (rear bay 3, center X=-104 mm).",
+          "bbox_mm": [-130.0, 90.5, 2.5, -78.0, 138.5, 42.0],
+          "local_exploded_offset_mm": [0.0, 0.0, 0.0]
+        },
+        {
+          "id": "Fan_Module_4",
+          "description": "Hot-Swap Fan Module 4 (rear bay 4, center X=-162 mm).",
+          "bbox_mm": [-188.0, 90.5, 2.5, -136.0, 138.5, 42.0],
+          "local_exploded_offset_mm": [0.0, 0.0, 0.0]
+        }
+      ]
+    },
+    {
+      "id": "HotSwap_PSUs_2x",
+      "display_name": "2x Hot-Swap 150W AC Power Supplies (12POW150)",
+      "category": "power",
+      "description": "Dual redundant hot-swap 12POW150 power supplies (100-240V AC to 12V 12.5A 150W) with IEC C14 inlets, green status LEDs, green release latches, wire pull handles, and AC cord retention clips.",
+      "bbox_mm": [60.0, -32.5, 2.5, 212.0, 140.5, 41.5],
+      "assembled_center_mm": [136.0, 54.0, 22.0],
+      "exploded_offset_mm": [0.0, 185.0, 0.0],
+      "children": [
+        {
+          "id": "PSU_Module_1",
+          "description": "Primary Hot-Swap AC PSU 1 (12POW150, rear left bay, X=+138..+212 mm).",
+          "bbox_mm": [138.0, -32.5, 2.5, 212.0, 140.5, 41.5],
+          "local_exploded_offset_mm": [0.0, 15.0, 0.0]
+        },
+        {
+          "id": "PSU_Module_2",
+          "description": "Redundant Hot-Swap AC PSU 2 (12POW150, rear second bay, X=+60..+134 mm).",
+          "bbox_mm": [60.0, -32.5, 2.5, 134.0, 140.5, 41.5],
+          "local_exploded_offset_mm": [0.0, 0.0, 0.0]
+        }
+      ]
+    },
+    {
+      "id": "Chassis_Base_Tray",
+      "display_name": "Chassis Lower Steel Base Tray & Rear Bulkhead",
+      "category": "enclosure",
+      "description": "Satin gray steel lower U-channel tray (#7A7F88) with internal PCB standoffs, PSU/fan bay guide rails, rear bulkhead cutouts, side ventilation louvers, and rear chassis GND lug.",
+      "bbox_mm": [-221.5, -131.0, 0.0, 221.5, 132.5, 42.5],
+      "assembled_center_mm": [0.0, 0.75, 21.25],
+      "exploded_offset_mm": [0.0, 0.0, 0.0],
+      "children": []
+    }
+  ],
+  "textures": {
+    "output_dir": "/tmp/blender-renders/mikrotik-crs518-3d/textures",
+    "files": {
+      "front_faceplate_albedo": {
+        "filename": "tex_front_faceplate_albedo.png",
+        "size_px": [2048, 256]
+      },
+      "top_cover_albedo": {
+        "filename": "tex_top_cover_albedo.png",
+        "size_px": [2048, 1280]
+      },
+      "ports_interior_atlas": {
+        "filename": "tex_ports_interior_atlas.png",
+        "size_px": [1024, 1024],
+        "quadrants_uv": {
+          "qsfp28_interior": [0.0, 0.5, 0.5, 1.0],
+          "sfp28_interior": [0.5, 0.5, 1.0, 1.0],
+          "rj45_interior": [0.0, 0.0, 0.5, 0.5],
+          "usb_and_iec_psu": [0.5, 0.0, 1.0, 0.5]
+        }
+      },
+      "ports_interior_normal": {
+        "filename": "tex_ports_interior_normal.png",
+        "size_px": [1024, 1024]
+      },
+      "pcb_mainboard_albedo": {
+        "filename": "tex_pcb_mainboard_albedo.png",
+        "size_px": [2048, 1365]
+      },
+      "pcb_mainboard_normal": {
+        "filename": "tex_pcb_mainboard_normal.png",
+        "size_px": [2048, 1365]
+      },
+      "chips_labels_albedo": {
+        "filename": "tex_chips_labels_albedo.png",
+        "size_px": [1024, 1024],
+        "regions_uv": {
+          "asic_marvell_98dx8525": [0.0, 0.5, 0.5, 1.0],
+          "cpu_qca9531": [0.5, 0.75, 0.75, 1.0],
+          "dram_micron_ddr2": [0.75, 0.75, 1.0, 1.0],
+          "flash_winbond_32mb": [0.5, 0.5, 0.75, 0.75],
+          "fan_label_mthotswap": [0.75, 0.5, 1.0, 0.75],
+          "psu_label_12pow150": [0.0, 0.25, 0.5, 0.5],
+          "optic_qsfp28_label": [0.5, 0.25, 1.0, 0.5],
+          "optic_sfp28_label": [0.0, 0.0, 0.5, 0.25],
+          "chassis_serial_compliance": [0.5, 0.0, 1.0, 0.25]
+        }
+      },
+      "telemetry_default": {
+        "filename": "tex_telemetry_default.png",
+        "size_px": [512, 192]
+      }
+    }
+  },
+  "qa_limits": {
+    "max_glb_mb": 5.0,
+    "max_tris": 180000,
+    "max_texture_px": 2048,
+    "dim_tolerance_mm": 2.0,
+    "gltf_validator_max_errors": 0,
+    "gltf_validator_max_warnings": 0,
+    "forbidden_extensions": ["KHR_materials_transmission"],
+    "required_extensions": ["KHR_texture_basisu", "EXT_meshopt_compression"]
+  }
+}
